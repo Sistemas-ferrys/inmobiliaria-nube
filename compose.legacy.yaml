@@ -1,0 +1,100 @@
+services:
+  db:
+    image: postgres:17-bookworm
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-inmobiliaria}
+      POSTGRES_USER: ${POSTGRES_USER:-inmobiliaria}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./scripts/postgres_init.sh:/docker-entrypoint-initdb.d/10-app-role.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    mem_limit: 768m
+  web:
+    build: .
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-inmobiliaria}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria}
+      REQUIRE_POSTGRES: 'true'
+      REQUIRE_APPROVAL_SNAPSHOTS: 'true'
+    volumes:
+      - app-data:/data
+      - ./connections.json:/app/connections.json:ro
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 20s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    expose: ['8080']
+    mem_limit: 768m
+  worker:
+    build: .
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    command: [python, -m, cloud.worker]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-inmobiliaria}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria}
+      REQUIRE_POSTGRES: 'true'
+      REQUIRE_APPROVAL_SNAPSHOTS: 'true'
+    volumes:
+      - app-data:/data
+      - ./connections.json:/app/connections.json:ro
+    depends_on:
+      web: {condition: service_healthy}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1536m
+  caddy:
+    image: caddy:2
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    environment: {APP_DOMAIN: '${APP_DOMAIN}'}
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    mem_limit: 192m
+  ollama:
+    image: ollama/ollama:latest
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    profiles: [ollama]
+    environment: {OLLAMA_MAX_LOADED_MODELS: '1', OLLAMA_KEEP_ALIVE: 5m}
+    volumes: [ollama-data:/root/.ollama]
+    restart: unless-stopped
+    mem_limit: 5g
+    # No public port and no model downloaded automatically.
+  capture:
+    profiles: [captacion]
+    build: {context: ., dockerfile: Dockerfile.capture}
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-inmobiliaria}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria}
+      REQUIRE_POSTGRES: 'true'
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - app-data:/data
+      - ./connections.json:/app/connections.json:ro
+    restart: unless-stopped
+    mem_limit: 1536m
+volumes:
+  pg-data:
+  app-data:
+  caddy-data:
+  caddy-config:
+  ollama-data:

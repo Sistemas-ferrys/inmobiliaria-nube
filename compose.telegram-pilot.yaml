@@ -1,0 +1,58 @@
+# Opt-in isolated pilot: does not change the original simulation services.
+services:
+  telegram-pilot:
+    build:
+      context: .
+      dockerfile: Dockerfile.private
+      args:
+        PYTHON_BASE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+        NODE_BASE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    env_file: .env.local.private
+    environment:
+      DEPLOYMENT_ENV: local
+      DEPLOYMENT_ROLE: trusted-worker
+      SIMULATION_MODE: 'false'
+      EXTERNAL_ACTIONS_AUTHORIZED: 'true'
+      EXTERNAL_WRITES_ENABLED: 'false'
+      SEND_ENABLED: 'false'
+      CHATBOT_SEND_ENABLED: 'false'
+      ENABLE_APPROVED_CAMPAIGNS: 'false'
+      ALLOW_UNGUARDED_AI_TEXT: 'false'
+      REQUIRE_POSTGRES: 'true'
+      APP_SCHEMA_MANAGED: 'true'
+      DATA_DIR: /private
+      CONNECTIONS_FILE: /app/connections.private.json
+      DATABASE_URL: postgresql://patrimonio_private:${PG_PRIVATE_PASSWORD:?Falta rol privado}@db:5432/${POSTGRES_DB:-inmobiliaria_local}
+      INTEGRATION_MASTER_KEY: ${INTEGRATION_MASTER_KEY:?Falta clave privada}
+      AI_PROVIDER: ollama
+      OLLAMA_ENABLED: 'true'
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-2048}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-120}
+      TELEGRAM_PILOT_ENABLE: ${TELEGRAM_PILOT_ENABLE:-false}
+      TELEGRAM_PILOT_CHAT_ID: ${TELEGRAM_PILOT_CHAT_ID:-}
+      TELEGRAM_PILOT_EXTRA_CHAT_ID: ${TELEGRAM_PILOT_EXTRA_CHAT_ID:-}
+      TELEGRAM_PILOT_COMPANY_ID: ${TELEGRAM_PILOT_COMPANY_ID:-}
+      TELEGRAM_PILOT_ASANA_PROJECT_ID: ${TELEGRAM_PILOT_ASANA_PROJECT_ID:-}
+      TELEGRAM_PILOT_ASANA_ASSIGNEE_ID: ${TELEGRAM_PILOT_ASANA_ASSIGNEE_ID:-}
+      TELEGRAM_PILOT_ASANA_WRITES: ${TELEGRAM_PILOT_ASANA_WRITES:-false}
+    command: [python, -m, cloud.telegram_pilot]
+    volumes:
+      - local-private:/private
+      - ./connections.local.private.json:/app/connections.private.json:ro
+    networks: [database, host-ai]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 900m
+    cpus: 0.75
+    restart: unless-stopped
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}

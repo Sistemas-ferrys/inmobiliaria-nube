@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "name": "patrimonio-panel-tests",
+  "version": "3.0.0",
+  "scripts": {
+    "test:ui": "node --test tests/panel_dom.test.mjs tests/employee_ui.test.mjs tests/employee_calendar_ui.test.mjs tests/v3_ui.test.mjs",
+    "test:engine": "node --test local-reference/PRUEBAS/*.mjs tests/managed_tags.test.mjs tests/simulation_guard.test.mjs tests/property_search.test.mjs tests/v3_json2.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

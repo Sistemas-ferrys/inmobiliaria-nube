@@ -1,0 +1,47 @@
+{
+    admin off
+}
+{$V3_PRIVATE_DOMAIN} {
+    encode gzip
+    header Strict-Transport-Security "max-age=31536000"
+    request_body {
+        max_size 25MB
+    }
+    @office remote_ip {$OFFICE_CIDRS:127.0.0.1/32 ::1/128}
+    handle @office {
+        reverse_proxy admin:8080
+    }
+    handle {
+        respond "Acceso reservado a la oficina" 403
+    }
+    log {
+        output discard
+    }
+}
+{$V3_EMPLOYEE_DOMAIN} {
+    header Strict-Transport-Security "max-age=31536000"
+    request_body {
+        max_size 32KB
+    }
+    reverse_proxy employee:8080
+    log {
+        output discard
+    }
+}
+{$V3_WEBHOOK_DOMAIN} {
+    request_body {
+        max_size 512KB
+    }
+    handle /webhooks/meta {
+        reverse_proxy ingress:8080
+    }
+    handle /health {
+        reverse_proxy ingress:8080
+    }
+    handle {
+        respond "Not found" 404
+    }
+    log {
+        output discard
+    }
+}

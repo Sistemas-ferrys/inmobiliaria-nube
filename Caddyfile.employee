@@ -1,0 +1,16 @@
+{
+    default_sni 192.168.1.10
+    admin off
+    auto_https disable_redirects
+}
+https://localhost:8444, https://patrimonio.home.arpa:8444, https://192.168.1.10:8444 {
+    tls internal
+    request_body {
+        max_size 32KB
+    }
+    reverse_proxy employee:8080
+    log {
+        output discard
+    }
+}
+

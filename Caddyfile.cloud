@@ -1,0 +1,27 @@
+{
+    admin off
+}
+{$APP_DOMAIN} {
+    encode gzip
+    header Strict-Transport-Security "max-age=31536000"
+    request_body {
+        max_size 512KB
+    }
+    @public path /health /webhooks/meta
+    handle @public {
+        reverse_proxy ingress:8080
+    }
+    handle {
+        respond "Not found" 404
+    }
+    log {
+        output discard
+    }
+}
+https://localhost:8443 {
+    tls internal
+    request_body {
+        max_size 25MB
+    }
+    reverse_proxy admin:8080
+}

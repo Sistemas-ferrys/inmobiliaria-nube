@@ -1,0 +1,52 @@
+# API cloud: combine ONLY compose.cloud.yaml + compose.api.yaml.
+# No Ollama service, Windows host, or browser session. Never combine compose.final.yaml.
+# Ingress and IMAP receiver stay privilege-separated and cannot send.
+services:
+  private-worker:
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
+    build:
+      context: .
+      dockerfile: Dockerfile.private
+      args:
+        PYTHON_BASE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+        NODE_BASE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    env_file: .env.private
+    environment:
+      DATA_DIR: /private
+      CONNECTIONS_FILE: /app/connections.private.json
+      DEPLOYMENT_ROLE: trusted-worker
+      ENABLE_INTERFACE_READS: 'true'
+      REQUIRE_POSTGRES: 'true'
+      DATABASE_URL: postgresql://patrimonio_private:${PG_PRIVATE_PASSWORD:?Configura roles nuevos}@db:5432/${POSTGRES_DB:-inmobiliaria}
+      APP_SCHEMA_MANAGED: 'true'
+      SEND_ENABLED: ${CHATBOT_SEND_ENABLED:-false}
+      ALLOW_WHATSAPP_TEMPLATES: 'false'
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      AI_MODEL: ${AI_MODEL:-}
+      SIMULATION_MODE: ${SIMULATION_MODE:-true}
+      EXTERNAL_ACTIONS_AUTHORIZED: ${EXTERNAL_ACTIONS_AUTHORIZED:-false}
+      EXTERNAL_WRITES_ENABLED: ${EXTERNAL_WRITES_ENABLED:-false}
+      ALLOW_PAID_AI: ${ALLOW_PAID_AI:-false}
+      OLLAMA_ENABLED: 'false'
+    volumes:
+      - f1-private-data:/private
+      - ./connections.private.json:/app/connections.private.json:ro
+    networks: [database,outbound]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    mem_limit: 900m
+    cpus: 0.6
+    pids_limit: 128
+    healthcheck:
+      test: [CMD, python, -c, "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5); c.execute('SELECT 1'); c.close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+volumes:
+  f1-private-data: {}

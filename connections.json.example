@@ -1,0 +1,75 @@
+{
+  "public_url": "https://bot.tudominio.es",
+  "companies": [
+    24
+  ],
+  "senders": [
+    {
+      "id": "whatsapp-1",
+      "label": "WhatsApp comercial",
+      "channel": "whatsapp",
+      "company": 24,
+      "external_id": "123456789012345",
+      "profile": "Comercial de Patrimonio Plus. Tono profesional y cercano.",
+      "enabled": false,
+      "token_env": "META_TOKEN_COMERCIAL_1",
+      "display_phone_number": "+34600000000",
+      "waba_id": "PON_WABA_ID",
+      "chatbot_enabled": false,
+      "portal_template": {},
+      "portal_template_text": ""
+    },
+    {
+      "id": "correo-1",
+      "label": "Correo comercial",
+      "channel": "email",
+      "company": 24,
+      "external_id": "comercial@ferrys.info",
+      "address": "comercial@ferrys.info",
+      "profile": "Comercial de Patrimonio Plus. Tono profesional y cercano.",
+      "enabled": false,
+      "smtp_host": "SERVIDOR_SMTP_REAL",
+      "smtp_port": 465,
+      "smtp_user": "comercial@ferrys.info",
+      "password_env": "SMTP_PASSWORD_COMERCIAL_1",
+      "signature_html": "<p>Patrimonio Plus</p>"
+    }
+  ],
+  "portal_routes": {
+    "idealista": {
+      "whatsapp": "whatsapp-1",
+      "email": "correo-1"
+    },
+    "fotocasa": {
+      "whatsapp": "whatsapp-1",
+      "email": "correo-1"
+    },
+    "milanuncios": {
+      "whatsapp": "whatsapp-1",
+      "email": "correo-1"
+    }
+  },
+  "inboxes": [
+    {
+      "id": "consultas",
+      "kind": "portal",
+      "host": "imap.gmail.com",
+      "port": 993,
+      "user": "consultaspatrimonioplusia@gmail.com",
+      "password_env": "GMAIL_APP_PASSWORD",
+      "authserv_id": "mx.google.com",
+      "folder": "INBOX",
+      "company": 24
+    },
+    {
+      "id": "comercial",
+      "kind": "direct",
+      "host": "SERVIDOR_IMAP_REAL",
+      "port": 993,
+      "user": "comercial@ferrys.info",
+      "password_env": "SMTP_PASSWORD_COMERCIAL_1",
+      "sender_id": "correo-1",
+      "folder": "INBOX"
+    }
+  ]
+}

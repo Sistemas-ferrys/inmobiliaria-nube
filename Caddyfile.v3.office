@@ -1,0 +1,11 @@
+# Reference policy; original local proxy files are preserved by the updater.
+# Always remote_ip (actual peer), never untrusted client_ip / X-Forwarded-For.
+(private_office) {
+    @office remote_ip {$OFFICE_CIDRS:127.0.0.1/32 ::1/128}
+    handle @office {
+        reverse_proxy admin:8080
+    }
+    handle {
+        respond "Acceso reservado a la oficina" 403
+    }
+}

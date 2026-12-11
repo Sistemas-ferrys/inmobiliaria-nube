@@ -1,0 +1,4 @@
+services:
+  hr-proxy:
+    ports: !override
+      - "0.0.0.0:${HR_HTTPS_PORT:-8444}:8444"

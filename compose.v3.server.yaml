@@ -1,0 +1,44 @@
+# NEW SERVER ONLY; never appended automatically to the Windows installation.
+# Requires Compose >=2.24.4 for !override. Same local application/volume names.
+services:
+  caddy:
+    cap_add: [NET_BIND_SERVICE]
+    ports: !override ['80:80','443:443']
+    volumes:
+      - ./Caddyfile.v3.server:/etc/caddy/Caddyfile:ro
+    environment:
+      V3_PRIVATE_DOMAIN: ${V3_PRIVATE_DOMAIN:?Configura subdominio privado}
+      V3_EMPLOYEE_DOMAIN: ${V3_EMPLOYEE_DOMAIN:?Configura subdominio empleados}
+      V3_WEBHOOK_DOMAIN: ${V3_WEBHOOK_DOMAIN:?Configura subdominio receptor}
+      OFFICE_CIDRS: ${OFFICE_CIDRS:-127.0.0.1/32 ::1/128}
+    networks: [edge,outbound,v3-hr-edge]
+  admin:
+    environment:
+      HR_PORTAL_URL: https://${V3_EMPLOYEE_DOMAIN}
+  private-worker:
+    environment:
+      DEPLOYMENT_ENV: oracle
+      OLLAMA_URL: http://ollama:11434
+      V3_ENABLED: 'true'
+      SIMULATION_MODE: 'true'
+      SEND_ENABLED: 'false'
+      EXTERNAL_ACTIONS_AUTHORIZED: 'false'
+      EXTERNAL_WRITES_ENABLED: 'false'
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    platform: ${DOCKER_PLATFORM:-linux/arm64}
+    environment: {OLLAMA_NO_CLOUD: '1', OLLAMA_NUM_PARALLEL: '1', OLLAMA_MAX_LOADED_MODELS: '1'}
+    volumes: [v3-ollama:/root/.ollama]
+    networks: [host-ai]
+    mem_limit: 4g
+    cpus: 1.5
+    pids_limit: 128
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+networks:
+  outbound: {}
+  v3-hr-edge:
+    external: true
+    name: ${V3_HR_NETWORK:?Indica la red hr-edge del proyecto Personal}
+volumes:
+  v3-ollama: {}

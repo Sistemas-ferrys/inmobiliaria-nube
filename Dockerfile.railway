@@ -1,0 +1,27 @@
+ARG NODE_BASE=node:22-bookworm-slim
+ARG PYTHON_BASE=python:3.12-slim-bookworm
+FROM ${NODE_BASE} AS node
+FROM postgres:17-bookworm AS pg
+RUN mkdir /pgtools && cp /usr/lib/postgresql/17/bin/pg_dump /usr/lib/postgresql/17/bin/pg_restore /usr/lib/postgresql/17/bin/psql /pgtools/ && cp -L /usr/lib/*-linux-gnu/libpq.so.5 /pgtools/
+FROM ${PYTHON_BASE}
+WORKDIR /app
+COPY --from=pg /pgtools /opt/pg-tools
+ENV PATH="/opt/pg-tools:${PATH}" LD_LIBRARY_PATH=/opt/pg-tools
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY requirements.cloud.lock ./
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 libatomic1 libpq5 liblz4-1 libzstd1 zlib1g libreadline8 ca-certificates gosu && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir -r requirements.cloud.lock && useradd --uid 10001 --create-home app
+COPY cloud ./cloud
+COPY employee ./employee
+COPY security ./security
+COPY deploy ./deploy
+COPY ops ./ops
+COPY updater ./updater
+COPY local-reference ./local-reference
+COPY migrations ./migrations
+COPY migration-fields.json RELEASE.json ./
+RUN mkdir /data /private /hr-data /backups && chown -R app:app /data /private /hr-data /backups
+COPY deploy/entry.sh /usr/local/bin/inmo-entry
+RUN chmod 755 /usr/local/bin/inmo-entry
+ENTRYPOINT ["/usr/local/bin/inmo-entry"]
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+CMD ["python","-m","deploy.launch"]

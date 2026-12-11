@@ -1,0 +1,94 @@
+# Independent application and database. No commercial credentials or Jarvis dependency.
+name: patrimonio-personal
+x-worker: &worker
+  build:
+    context: .
+    dockerfile: Dockerfile.employee
+    args: {PYTHON_BASE: '${PYTHON_IMAGE:-python:3.12-slim-bookworm}'}
+  platform: ${HR_PLATFORM:-linux/amd64}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 96
+  mem_limit: 256m
+  cpus: 0.5
+  logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+  networks: [hr-database]
+services:
+  hr-db:
+    image: ${POSTGRES_IMAGE:-postgres:17-bookworm}
+    platform: ${HR_PLATFORM:-linux/amd64}
+    environment:
+      POSTGRES_USER: hr_maintenance
+      POSTGRES_PASSWORD: ${HR_POSTGRES_PASSWORD:?Configura Personal}
+      POSTGRES_DB: jornada
+    volumes: [hr-postgres:/var/lib/postgresql/data]
+    networks: [hr-database]
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U hr_maintenance -d jornada']
+      interval: 10s
+      retries: 12
+    security_opt: [no-new-privileges:true]
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+  hr-migrate:
+    <<: *worker
+    command: [python, -m, employee.bootstrap]
+    environment:
+      HR_DATABASE_URL: postgresql://hr_maintenance:${HR_POSTGRES_PASSWORD}@hr-db:5432/jornada
+      HR_APP_PASSWORD: ${HR_APP_PASSWORD:?Configura rol Personal}
+      HR_AUDIT_KEY: ${HR_AUDIT_KEY:?Configura auditoría}
+      HR_REQUIRE_POSTGRES: 'true'
+    depends_on: {hr-db: {condition: service_healthy}}
+    restart: 'no'
+  employee:
+    <<: *worker
+    environment:
+      HR_DATABASE_URL: postgresql://hr_app:${HR_APP_PASSWORD}@hr-db:5432/jornada
+      HR_AUDIT_KEY: ${HR_AUDIT_KEY}
+      HR_REQUIRE_POSTGRES: 'true'
+      HR_SIMULATION: 'true'
+      HR_COOKIE_SECURE: 'true'
+    networks: [hr-database,hr-edge]
+    depends_on: {hr-migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 20s
+      retries: 5
+  hr-review:
+    <<: *worker
+    command: [python, -m, employee.management_worker]
+    environment:
+      HR_DATABASE_URL: postgresql://hr_app:${HR_APP_PASSWORD}@hr-db:5432/jornada
+      HR_AUDIT_KEY: ${HR_AUDIT_KEY}
+      HR_REQUIRE_POSTGRES: 'true'
+    depends_on: {hr-migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.2
+  hr-proxy:
+    image: ${CADDY_IMAGE:-caddy:2}
+    platform: ${HR_PLATFORM:-linux/amd64}
+    volumes:
+      - ./Caddyfile.employee:/etc/caddy/Caddyfile:ro
+      - hr-tls:/data
+      - hr-caddy:/config
+    ports: ['127.0.0.1:${HR_HTTPS_PORT:-8444}:8444']
+    networks: [hr-edge]
+    depends_on: {employee: {condition: service_healthy}}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 96m
+    restart: unless-stopped
+networks:
+  hr-database: {internal: true}
+  hr-edge: {internal: true}
+volumes:
+  hr-postgres: {}
+  hr-tls: {}
+  hr-caddy: {}

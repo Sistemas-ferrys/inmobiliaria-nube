@@ -1,0 +1,5 @@
+# Apply after compose.employee.odoo.yaml, only for the future ARM64 deployment.
+services:
+  hr-sync:
+    platform: linux/arm64
+    environment: {DEPLOYMENT_ENV: production}

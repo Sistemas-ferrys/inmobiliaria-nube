@@ -1,0 +1,191 @@
+# Standalone laboratory. Uses the same application/Dockerfiles as Oracle.
+# All host bindings are loopback; no real inbox/account configured by default.
+name: patrimonio-local
+x-logging: &logs
+  driver: json-file
+  options: {max-size: 10m, max-file: '3'}
+x-cloud: &cloud
+  build:
+    context: .
+    dockerfile: Dockerfile.cloud
+    args: {PYTHON_BASE: '${PYTHON_IMAGE:-python:3.12-slim-bookworm}'}
+  platform: ${DOCKER_PLATFORM:-linux/amd64}
+  logging: *logs
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  restart: unless-stopped
+  mem_limit: 512m
+  cpus: 0.5
+  volumes:
+    - local-public:/data
+    - ./connections.local.cloud.json:/app/connections.cloud.json:ro
+  depends_on:
+    migrator: {condition: service_completed_successfully}
+x-env: &env
+  DEPLOYMENT_ENV: local
+  SIMULATION_MODE: 'true'
+  SEND_ENABLED: 'false'
+  CHATBOT_SEND_ENABLED: 'false'
+  EXTERNAL_WRITES_ENABLED: 'false'
+  REQUIRE_POSTGRES: 'true'
+  APP_SCHEMA_MANAGED: 'true'
+  ALLOW_BASIC_AUTH: 'false'
+  COOKIE_SECURE: 'true'
+  DATA_DIR: /data
+  CONNECTIONS_FILE: /app/connections.cloud.json
+  INTEGRATION_MASTER_KEY: ${INTEGRATION_MASTER_KEY:?Ejecuta Instalar-Local.ps1}
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:17-bookworm}
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    logging: *logs
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-inmobiliaria_local}
+      POSTGRES_USER: ${POSTGRES_USER:-inmobiliaria_maintenance}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta Instalar-Local.ps1}
+    volumes: [local-postgres:/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 0.5
+    security_opt: [no-new-privileges:true]
+  migrator:
+    <<: *cloud
+    restart: 'no'
+    environment:
+      DEPLOYMENT_ENV: local
+      SIMULATION_MODE: 'true'
+      DEPLOYMENT_ROLE: migration
+      REQUIRE_POSTGRES: 'true'
+      CONNECTIONS_FILE: /app/connections.cloud.json
+      DATABASE_URL: postgresql://${POSTGRES_USER:-inmobiliaria_maintenance}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria_local}
+      PG_INGRESS_PASSWORD: ${PG_INGRESS_PASSWORD:?Falta rol}
+      PG_RECEIVER_PASSWORD: ${PG_RECEIVER_PASSWORD:?Falta rol}
+      PG_ADMIN_PASSWORD: ${PG_ADMIN_PASSWORD:?Falta rol}
+      PG_PRIVATE_PASSWORD: ${PG_PRIVATE_PASSWORD:?Falta rol}
+    command: [python, -m, cloud.db_bootstrap]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [database]
+  ingress:
+    <<: *cloud
+    environment:
+      <<: *env
+      DEPLOYMENT_ROLE: cloud
+      DATABASE_URL: postgresql://patrimonio_ingress:${PG_INGRESS_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria_local}
+    networks: [edge,database]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 20s
+      timeout: 8s
+      retries: 10
+  admin:
+    <<: *cloud
+    environment:
+      <<: *env
+      DEPLOYMENT_ROLE: cloud
+      DATABASE_URL: postgresql://patrimonio_admin:${PG_ADMIN_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria_local}
+      PANEL_PASSWORD: ${PANEL_PASSWORD:?Falta acceso local}
+      SESSION_SECRET: ${SESSION_SECRET:?Falta sesion}
+      BOOTSTRAP_ADMIN_USER: admin
+      AUTHORIZED_COMPANY_IDS: '1'
+    command: [gunicorn, --bind, '0.0.0.0:8080', --workers, '1', --threads, '2', --timeout, '30', --access-logfile, /dev/null, 'cloud.app:app']
+    networks: [edge,database]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 20s
+      timeout: 8s
+      retries: 10
+  private-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.private
+      args:
+        PYTHON_BASE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+        NODE_BASE: ${NODE_IMAGE:-node:22-bookworm-slim}
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    logging: *logs
+    env_file: .env.local.private
+    environment:
+      DEPLOYMENT_ENV: local
+      DEPLOYMENT_ROLE: trusted-worker
+      ENABLE_INTERFACE_READS: 'true'
+      SIMULATION_MODE: 'true'
+      SEND_ENABLED: 'false'
+      CHATBOT_SEND_ENABLED: 'false'
+      EXTERNAL_WRITES_ENABLED: 'false'
+      REQUIRE_POSTGRES: 'true'
+      APP_SCHEMA_MANAGED: 'true'
+      DATA_DIR: /private
+      CONNECTIONS_FILE: /app/connections.private.json
+      DATABASE_URL: postgresql://patrimonio_private:${PG_PRIVATE_PASSWORD}@db:5432/${POSTGRES_DB:-inmobiliaria_local}
+      ALLOW_PAID_AI: 'false'
+      ALLOW_WHATSAPP_TEMPLATES: 'false'
+      ALLOW_UNGUARDED_AI_TEXT: 'false'
+      OLLAMA_ENABLED: 'true'
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-2048}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-120}
+      AI_DAILY_CALLS: ${AI_DAILY_CALLS:-100}
+      AI_MONTHLY_CALLS: ${AI_MONTHLY_CALLS:-3000}
+      AI_DAILY_TOKEN_BUDGET: ${AI_DAILY_TOKEN_BUDGET:-120000}
+      AI_MAX_RPM: ${AI_MAX_RPM:-2}
+    volumes:
+      - local-private:/private
+      - ./connections.local.private.json:/app/connections.private.json:ro
+    networks: [database,host-ai]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 900m
+    cpus: 0.75
+    restart: unless-stopped
+    depends_on:
+      migrator: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5); c.execute('SELECT 1'); c.close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2}
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    logging: *logs
+    environment: {LOCAL_HTTPS_PORT: '${LOCAL_HTTPS_PORT:-8443}'}
+    ports: ['127.0.0.1:${LOCAL_HTTPS_PORT:-8443}:8443','192.168.1.10:${LOCAL_HTTPS_PORT:-8443}:8443']
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - local-tls:/data
+      - local-caddy:/config
+    networks: [edge]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 128
+    restart: unless-stopped
+    depends_on:
+      admin: {condition: service_healthy}
+      ingress: {condition: service_healthy}
+networks:
+  database: {internal: true}
+  edge: {internal: true}
+  host-ai: {}
+volumes:
+  local-postgres: {}
+  local-public: {}
+  local-private: {}
+  local-tls: {}
+  local-caddy: {}

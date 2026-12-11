@@ -1,0 +1,9 @@
+# Future ARM64 private validation on Oracle; no Windows/Ollama dependency.
+# Keep loopback TLS and use an SSH tunnel until identity/MFA is validated.
+services:
+  hr-db: {platform: linux/arm64}
+  hr-migrate: {platform: linux/arm64}
+  employee: {platform: linux/arm64}
+  hr-proxy: {platform: linux/arm64}
+
+  hr-review: {platform: linux/arm64}

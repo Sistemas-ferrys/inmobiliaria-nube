@@ -1,0 +1,27 @@
+# Opt-in private worker. Public API keeps no Odoo key and stays in private validation.
+services:
+  hr-sync:
+    profiles: [odoo]
+    build:
+      context: .
+      dockerfile: Dockerfile.employee
+      args: {PYTHON_BASE: '${PYTHON_IMAGE:-python:3.12-slim-bookworm}'}
+    platform: ${HR_PLATFORM:-linux/amd64}
+    env_file: .env.employee.integration
+    environment:
+      HR_DATABASE_URL: postgresql://hr_app:${HR_APP_PASSWORD}@hr-db:5432/jornada
+      HR_REQUIRE_POSTGRES: 'true'
+    command: [python, -m, employee.odoo_worker]
+    networks: [hr-database,hr-outbound]
+    depends_on: {hr-migrate: {condition: service_completed_successfully}}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.4
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+networks:
+  hr-outbound: {}

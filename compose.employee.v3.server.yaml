@@ -1,0 +1,7 @@
+# Public HR identity is an explicit, independent authorization.
+services:
+  employee:
+    environment:
+      HR_PUBLIC_ACCESS_AUTHORIZED: ${HR_PUBLIC_ACCESS_AUTHORIZED:-false}
+      HR_TRUSTED_PROXY_CIDRS: ${HR_TRUSTED_PROXY_CIDRS:-}
+      HR_COOKIE_SECURE: 'true'

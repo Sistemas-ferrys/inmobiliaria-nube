@@ -1,0 +1,11 @@
+﻿services:
+  caddy:
+    networks:
+      - edge
+      - acceso_local
+    ports:
+      - "127.0.0.1:8443:8443"
+
+networks:
+  acceso_local:
+    driver: bridge

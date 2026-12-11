@@ -1,0 +1,10 @@
+# Append to the ACTUAL existing Compose files. No ports, volumes, networks or names changed.
+services:
+  private-worker:
+    env_file:
+      - .env.v3
+    environment:
+      INMOBILIARIA_VERSION: '3.0.0'
+  admin:
+    environment:
+      IS_ADMIN_PANEL: 'true'

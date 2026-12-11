@@ -1,0 +1,5 @@
+name: ${COMPOSE_PROJECT_NAME:-patrimonio-local}
+# Safe default for this delivery. Oracle always uses its explicit three files.
+include:
+  - path: compose.local.yaml
+    env_file: .env.localdocker
