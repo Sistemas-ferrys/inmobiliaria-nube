@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia cifrada Patrimonio Plus
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/inmobiliaria-nube
+ExecStart=/bin/bash /opt/inmobiliaria-nube/scripts/backup.sh
+UMask=0077

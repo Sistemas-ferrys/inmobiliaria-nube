@@ -1,0 +1,115 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> patrimonio-panel-tests@3.0.0 test:engine
+> node --test local-reference/PRUEBAS/*.mjs tests/managed_tags.test.mjs tests/simulation_guard.test.mjs tests/property_search.test.mjs tests/v3_json2.test.mjs
+
+Seguimiento Odoo: Medio retirado
+✔ campaign uses shared normalized identity and chooses WhatsApp even with associated email (8.489492ms)
+✔ optout and removed channel block campaign; human handoff alone does not (4.984218ms)
+Seguimiento Odoo: Enlace de seguimiento no válido
+OK: contacto, idempotencia secuencial, canales unidos, autorización, apertura desconocida, barrido y exclusiones, respuesta no correlacionada.
+Seguimiento Odoo: Compañía no autorizada
+Seguimiento Odoo: Selecciona una compañía
+OK multiempresa: mismas campañas separadas, compañía obligatoria, acceso restringido, bootstrap sin claves locales.
+OK: clic WhatsApp y conservación del clic tras sincronización.
+OK: rebote temporal conserva oportunidad; rebote permanente ejecuta perdida.
+✔ local-reference/PRUEBAS/test_campaign_odoo.mjs (173.771139ms)
+Chatbot: Otra sesión está procesando. Reintentar sin enviar.
+Chatbot: registrar no admite texto enviado; usar reservar y confirmar
+Chatbot: Contacto duplicado o correo y teléfono de personas distintas
+Chatbot: Mensaje anterior a la fecha de inicio
+Chatbot: Fecha del mensaje futura
+Chatbot: Inmueble no encontrado en esa compañía
+Chatbot: Compañía no autorizada
+Chatbot: Envío incierto: resolver manualmente con comprobación del chat
+Chatbot: Event create reply lost
+Chatbot: Contact request outcome unknown
+Chatbot: Creación de contacto/oportunidad anterior incierta: revisar Odoo antes de recuperar identidad
+Chatbot: Registros duplicados: revisión manual necesaria
+Chatbot: Motor local ocupado o interrumpido. Revisar diagnostico antes de desbloquear.
+Chatbot: Revisar y proporcionar token exacto del bloqueo
+Chatbot: Configura el perfil comercial antes de enviar
+Chatbot: Mensaje bloqueado: posible dato sensible
+✔ autenticación y separación de credencial de administración (54.828743ms)
+✔ setup v2 idempotente y relación real con inmueble (25.848129ms)
+✔ reserva y confirmación no duplican evento ni historial (30.539685ms)
+✔ dos portales no autorizan dos presentaciones, incluso primer_contacto false (39.577534ms)
+✔ exclusión compartida bloquea dos reservas concurrentes (27.388427ms)
+✔ respuesta WhatsApp posterior sí puede continuar la conversación (19.012662ms)
+✔ registrar rechaza un texto sin confirmación de envío (15.16414ms)
+✔ la baja funciona sin inmueble y nunca modifica contactos de otra compañía (16.97405ms)
+✔ teléfono formateado y móvil no duplican contacto, completa email vacío (18.359609ms)
+✔ contactos con correo y teléfono contradictorios se bloquean (14.325227ms)
+✔ archivado, retirado o precio cambiado deshabilitan respuestas (36.789559ms)
+✔ renovar revisión permite datos nuevos y etiquetas de selección (18.484429ms)
+✔ mensajes anteriores al inicio y fechas futuras se bloquean (10.716348ms)
+✔ una tarea por lead, con enlace, mensaje, seguidores y menciones (58.58382ms)
+✔ Asana recupera POST incierto sin crear otra tarea (28.958809ms)
+✔ Asana recupera fallo al guardar ID y comentario incierto sin duplicar (31.016271ms)
+✔ evento antiguo recuperado no rebaja estado ni sobrescribe notas humanas (27.882084ms)
+✔ incompletos de Asana permanecen en pendientes remotos (14.857925ms)
+✔ historial compacto solo se devuelve una vez (16.033917ms)
+✔ control humano y separación de sociedades impiden respuesta (14.301826ms)
+✔ confirmación incierta solo se resuelve por administración (12.675638ms)
+✔ diagnóstico falla si faltan permisos, sin escribir ni crear tarea (9.509607ms)
+✔ eventos legado siguen utilizando la misma clave (0.519167ms)
+✔ reserva cuya respuesta se pierde no vuelve a autorizar envío (12.713347ms)
+✔ creación incierta de contacto bloquea otra petición para la misma identidad (8.342767ms)
+✔ revisión caducada y referencias ambiguas se bloquean (13.084858ms)
+✔ un POST Asana sin tarea visible queda pendiente, sin repetir creación (14.662565ms)
+✔ un bloqueo interrumpido solo se libera con token, edad y revisión (17.922376ms)
+✔ timestamps de la misma segunda no revierten el evento más reciente (11.001823ms)
+✔ policy rejects sensitive text and configurable confidential phrases (0.237525ms)
+✔ incident without a known client creates one review and processing continues (10.995746ms)
+✔ unknown answer stays pending in Odoo until an authorized property-specific answer (22.650385ms)
+✔ profile is required and server blocks confidential messages before reservation (11.039597ms)
+✔ policy updates require admin and exclude configured mapped fields (15.696361ms)
+✔ full local SQLite flow: profile, reservation, confirmation, Odoo and Asana reuse (2880.952926ms)
+✔ consulta por fechas creates one successful Asana task today with Elena and Armando (13.009822ms)
+✔ incoming reply creates and links contact, saves private notes and inferred channel without duplicate (14.109001ms)
+✔ reconciling a lost lead does not reset its retention clock (6.549095ms)
+✔ contact memory preserves human notes and untouched preferences, with idempotent evidence (5.874141ms)
+✔ latest response channel inferred until customer explicitly chooses another (0.940949ms)
+✔ reply alone never grants recurring offers; fabricated evidence is rejected (0.45913ms)
+✔ monthly eligibility honors consent, pauses, optout, response, cooldown and monthly marker (29.464599ms)
+✔ matching respects price, zone, operation, requirements and previous rejections (0.890526ms)
+✔ monthly reservation persists before send and is unique across companies/channels (3.912538ms)
+✔ campaign rechecks withdrawn property before any monthly claim (2.303159ms)
+✔ spam bounce removes only matching email and preserves WhatsApp (1.919486ms)
+✔ last route marks cleanup, never blindly unlinks a linked contact (3.227479ms)
+✔ global failures and stale addresses cannot remove current channels (0.794118ms)
+✔ incremental confirmed notes preserve old HTML and do not repeat identical preferences (0.977129ms)
+✔ existing typed Odoo notes are retrieved read-only and untrusted (0.881805ms)
+✔ Odoo note sources must exist with a verified text type (1.67223ms)
+✔ SQLite survives restart and isolates namespaces (210.365111ms)
+✔ parallel claims authorize exactly one writer (150.978725ms)
+✔ CAS version does not repeat after deletion and recreation (350.888485ms)
+✔ exclusive lock remains after interruption and releases after normal completion (505.007298ms)
+✔ SQLite preserves accents independently of Windows console encoding (104.448406ms)
+✔ property reads approved current values and invalidates review after changes (8.060174ms)
+✔ portfolio restricts company, operation, budget, unknown price, rooms and rejected IDs (2.684315ms)
+✔ unsupported conditions and unconfirmed negatives fail instead of broadening search (2.55993ms)
+✔ dates inquiry accepts successful reason and uses today Madrid, not old incoming date (27.475769ms)
+✔ garage and storage are scoped one-hop properties, prices stay separate and rent is monthly (1.310677ms)
+✔ garage links to other models rejected and prohibited linked prices never read (1.349982ms)
+Seguimiento Odoo: Enlace de seguimiento no válido
+✔ public endpoint rejects POST and unsigned opens before accessing Odoo (1.782531ms)
+✔ signed open records Visto; signed click redirects and records Abierto (19.52976ms)
+✔ responded state persists and unknown campaign does not create a contact (1.659994ms)
+✔ WhatsApp accepts actual Enviar 1 seleccionado button without data-icon; rejects hidden/disabled/chat controls (15.524434ms)
+✔ only fixed tags, never LLM strings (0.945598ms)
+✔ tags for sales and unknown properties (0.843433ms)
+✔ property lookup searches exact company by reference/address and returns only safe fields (4.73926ms)
+✔ property lookup refuses missing company metadata and a foreign record (1.398024ms)
+✔ simulation blocks Node Odoo and Asana before credentials or network (2.831272ms)
+✔ explicit non-simulation retains provider adapter availability (0.297065ms)
+✔ contact extra fields are a closed public-property list (0.69812ms)
+✔ JSON-2 preserves company scope, uses named values and no retry for writes (7.344708ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3809.946262

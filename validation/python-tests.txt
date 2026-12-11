@@ -1,0 +1,12 @@
+............................ssss........................................ [ 15%]
+s......................................................... [ 27%]
+................................................................ [ 40%]
+................................................................sss............................................................... [ 68%]
+........................................................... [ 80%]
+........................................................................ [ 95%]
+.....................                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/employee/test_compose.py:9: Compose CLI not configured; no daemon test implied
+SKIPPED [1] tests/phase6/test_package.py:10: Run after extracting the final phase 6 patch
+SKIPPED [3] ../venv/lib/python3.12/site-packages/_pytest/unittest.py:521: Compose CLI no disponible; arranque Docker y Windows reales pendientes
+468 passed, 8 skipped, 51 subtests passed in 75.12s (0:01:15)

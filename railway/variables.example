@@ -1,0 +1,31 @@
+# Plantilla de lectura. El asistente ops.setup_railway genera cada servicio.
+# Los valores existentes se reutilizan desde la exportación cifrada.
+SERVICE_KIND=admin
+PORT=8080
+PUBLIC_ORIGIN=https://DOMINIO-DEL-SERVICIO
+OFFICE_CIDRS=IP-PUBLICA-OFICINA/32
+EDGE_IP_RULES_CONFIRMED=false
+SIMULATION_MODE=true
+SEND_ENABLED=false
+CHATBOT_SEND_ENABLED=false
+EXTERNAL_WRITES_ENABLED=false
+EXTERNAL_ACTIONS_AUTHORIZED=false
+ALLOW_PAID_AI=false
+AI_PROVIDER=gemini
+AI_MODEL=pending-configuration
+HR_SIMULATION=true
+HR_READ_AUTHORIZED=false
+HR_WRITES_AUTHORIZED=false
+HR_ATTENDANCE_WRITES=false
+HR_LEAVE_WRITES=false
+HR_APPROVAL_WRITES=false
+MAIL_READ_AUTHORIZED=false
+ALLOW_WHATSAPP_TEMPLATES=false
+ENABLE_APPROVED_CAMPAIGNS=false
+AUTOMATIC_BACKUP_AUTHORIZED=false
+MIGRATION_AUTHORIZED=false
+# Referencias generadas automáticamente a las bases privadas, nunca proxy público.
+# DATABASE_URL, HR_DATABASE_URL, COMMERCIAL_OWNER_URL, PERSONAL_OWNER_URL
+# Claves nuevas de infraestructura generadas: no pegar las de ejemplo.
+# MFA_ENCRYPTION_KEY, INTEGRATION_MASTER_KEY, SESSION_SECRET, PUBLIC_ASSET_SECRET
+# BACKUP_KEY, PG_ADMIN_PASSWORD, PG_PRIVATE_PASSWORD, HR_APP_PASSWORD, etc.

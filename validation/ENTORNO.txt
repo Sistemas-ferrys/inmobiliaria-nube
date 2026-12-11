@@ -1,0 +1,6 @@
+Fecha: 2026-12-09 Europe/Madrid
+Python 3.12; PostgreSQL 16.2 temporal loopback; Node 24.22.0
+Objetivo: Railway Pro + PostgreSQL 17 (imagen pendiente de build real).
+Sin Docker daemon, PowerShell ni cuenta Railway desplegada en esta elaboración.
+YAML: 17 archivos parseados sintácticamente con soporte !override; no validación Compose CLI.
+No se han utilizado claves reales de proveedores ni enviado comunicaciones.

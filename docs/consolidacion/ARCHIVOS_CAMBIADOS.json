@@ -1,0 +1,288 @@
+{
+  "base": "RAR plus phase 6",
+  "changes": [
+    {
+      "path": ".dockerignore",
+      "state": "modified",
+      "previous_sha256": "5d06d6005861193601d23b98d5b8b2849ed4c24cdf3d2347e55a6b7bd2cc802e",
+      "sha256": "b5132332318a3ad8c1b0a3e4f098f7113c7e703debfe63ff4b8c8d5b790718e6"
+    },
+    {
+      "path": ".env.hr-cloud.example",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "0a49026b05f00d0ca2fa5677045fb06f1ce645e1287205e4ac79bab80a39b151"
+    },
+    {
+      "path": ".gitignore",
+      "state": "modified",
+      "previous_sha256": "ad523e503e53cf74f13810b63d1a7e0b89bd30350bbd28431a9a13f37fb4da4d",
+      "sha256": "347e9877eb00781e48db81a06ad86f6b2f1f84a752065f100a520ecc7d6e5ea0"
+    },
+    {
+      "path": ".ruff_cache/.gitignore",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "9e3a60f1e6ec4ae60215c11d54b171392745ec25e9dded433d5bd921363af316"
+    },
+    {
+      "path": ".ruff_cache/0.17.6/12711317385715433122",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "b378b04e0af734cadf0bb8ff38d7e7d2e67e4ee4fdddca584dc27ead7692f254"
+    },
+    {
+      "path": ".ruff_cache/0.17.6/16749338892277373370",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "9e2095a1f8c50cb65be86e94a8fc0c35fc6799efca117b7ba8df2c289b40e424"
+    },
+    {
+      "path": ".ruff_cache/0.17.6/8836543725825944383",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "65024f7405863b0add7c98f753e541de60c2bfced902cea37d75408622d1af12"
+    },
+    {
+      "path": ".ruff_cache/CACHEDIR.TAG",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "5953156d7e0c564a427251316eaf26f8870e6483ae2197f916b630e4f93e31ae"
+    },
+    {
+      "path": "Dockerfile",
+      "state": "modified",
+      "previous_sha256": "fafc1f4f57fba6cb013176cb5cb1797b6910288d45d08995beb3a9335ab29afb",
+      "sha256": "55d98ca619b0aa07af8ebb47ae5538bd8e056c5a13d6e3836fca737a2b68cfef"
+    },
+    {
+      "path": "Dockerfile.private",
+      "state": "modified",
+      "previous_sha256": "6916b90d8393886d766db1e151ccc5bfdf81bdc36697388c5e1893bc8ea53e0e",
+      "sha256": "7941663b4846c12bfbf306a4f7d73e0a013931c58a3034ead43030b2872f710e"
+    },
+    {
+      "path": "LEEME_AVANCE.md",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "52cea79f0b3d324134a9002429705e32383d7d32c07c910f9d55e589ad9bd8eb"
+    },
+    {
+      "path": "cloud/admin.py",
+      "state": "modified",
+      "previous_sha256": "6537702995c0ad26915a9dadf74297704d3373579ff1017bdae415efee6f7f16",
+      "sha256": "92d9674e64790a2c6dc484f2863b356092c78b94980150e389904c14c5496367"
+    },
+    {
+      "path": "cloud/policy_source.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "8f22cb27526b9b85f0fadd86a2822c5c4b2f6b549f04095b0c074e814bf8b7ba"
+    },
+    {
+      "path": "cloud/setup_live.py",
+      "state": "modified",
+      "previous_sha256": "bab06c331d3c6868d3ebea4c31dc358bb5ff39906788f0945d580f0da4771877",
+      "sha256": "441ea1d29b830172f8fb9064760e9986011377ac6f2636b96f3ecf5299bba8c9"
+    },
+    {
+      "path": "cloud/v3/capture_delivery.py",
+      "state": "modified",
+      "previous_sha256": "8b11b61a7ed3dc182b036fa28dea384296233f969c713bc08717e45b83dca172",
+      "sha256": "d698a19945526e1c41ecfef366764a6c9f33f9098b6aaf3a5c585b5ba430537c"
+    },
+    {
+      "path": "docs/consolidacion/ESTADO.md",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "3610e4466fd7c40192c1751a4ca9a475172641d6d8385e304ee540cd72a3e44c"
+    },
+    {
+      "path": "docs/consolidacion/VALIDACION.md",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "73029f20e8685674adf353afcfe2eacc19f62e0839b18352db94367bf57da96a"
+    },
+    {
+      "path": "docs/consolidacion/resultados/bandit.json",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "114032515aae3f800a43b168121094f88f303e4d5409e03b80b8d91ba7f55e88"
+    },
+    {
+      "path": "docs/consolidacion/resultados/interfaz.txt",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "7f92f78fc1ad84f49ce6e38bd6997b88aa258f6a42d2809d1e9b0d092258e00b"
+    },
+    {
+      "path": "docs/consolidacion/resultados/interfaz_cloud_campanas.txt",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "706019d0edae6f9d4c093468f8508fae631adeb599fa2739d13c98a3f0812664"
+    },
+    {
+      "path": "docs/consolidacion/resultados/motor.txt",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "0c4e62004ff9de0f55411007f2fccf31c95d7def38fba4ca721ab9a78b15ac8c"
+    },
+    {
+      "path": "docs/consolidacion/resultados/npm_audit.json",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "c0180d7d4a619c46b0a72234a75344d996e5d2a417622d4f810d33d38b5fb2ad"
+    },
+    {
+      "path": "docs/consolidacion/resultados/pip_audit.json",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "d14d86336b2494359f05257e3eabee337abc26fa83a9c309052d74397d4679e7"
+    },
+    {
+      "path": "docs/consolidacion/resultados/python.txt",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "6d58488cb997800b4e8c5ff866020748dc2d2828304caf5497469e6d63f120f8"
+    },
+    {
+      "path": "docs/consolidacion/resultados/ruff.txt",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "employee/app.py",
+      "state": "modified",
+      "previous_sha256": "e1c4289e0a2d0f44f9694584e3a09417d32e6490ebbb2bf32cfc8e805bc0f425",
+      "sha256": "c70340f0d6bf9ce03f1c7007e2bb708e48ff0d7bd7c6e5d9ab79a4e2599f277a"
+    },
+    {
+      "path": "employee/bootstrap.py",
+      "state": "modified",
+      "previous_sha256": "f235a3b9f1c37e0d2b575e83cc9c1d62df6d3ee409706639041d86ae9b366a10",
+      "sha256": "b89c453a3d4db76a1efec1a8386fb97633c8ebaed954797dc764e888fc5ef84c"
+    },
+    {
+      "path": "employee/cloud_management.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "106b4ef7e70a88d942bbd47f0d1c1dabdf3cc559b9d8706248352d1590952e50"
+    },
+    {
+      "path": "employee/cloud_ui.js",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "387a0812917d7d79d118651d89dc127e4656b96b9689d871525c27fd8a32a5cc"
+    },
+    {
+      "path": "employee/incidents.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "f5239cc96b8030dd05f811b2a9f2062b46ca8ee4c2d0ee93150fe221e47fa750"
+    },
+    {
+      "path": "employee/management.js",
+      "state": "modified",
+      "previous_sha256": "1c7e12eb55646d3b55cce4f76610e3fa2971be79010ecb140ddf48ea2a4bff03",
+      "sha256": "31601a3707cd351d51f16227d1408f82ec6a35e31074e0068e827b6f4d6286a9"
+    },
+    {
+      "path": "employee/management_api.py",
+      "state": "modified",
+      "previous_sha256": "ee3cf7d630528efe6fce048487d67aae68b8658d224a958e61c151a9b3a714f2",
+      "sha256": "458482c0bb4b1b9f2714201e12fe1cd09761143768f895e291cbfae846f447d2"
+    },
+    {
+      "path": "employee/migrations/008_personal_cloud.sql",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "ccfff9927054072e25ab80cb5b19a6ac26884e5de3beb4fec12ceabc0e6c5b89"
+    },
+    {
+      "path": "employee/odoo_adapter.py",
+      "state": "modified",
+      "previous_sha256": "91483c73f6b6ad306a497c96af551b66aa3c74e90207e0767db697e72ac4274b",
+      "sha256": "c56e2d5f4d1686a1e269fc4736eb4494d0c0999a1ada7527778abbf0f9a68ee1"
+    },
+    {
+      "path": "employee/odoo_cloud.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "899027962d532bd97033b276044a99cad64e4b11752c3ca085738a01aefd6556"
+    },
+    {
+      "path": "employee/odoo_worker.py",
+      "state": "modified",
+      "previous_sha256": "788c43675df2bde7659aad74997c7143963ced7caf7a8191067d7ace88c729ac",
+      "sha256": "c46845a36d43ffad885da444ef6d9fba7822fd9d6fb546cc1593a69d0b343f78"
+    },
+    {
+      "path": "employee/portal.js",
+      "state": "modified",
+      "previous_sha256": "d6572e5361aeb06f844b84c7cb5e12e954b2d755e0961b3bbbe3881bc9cbcb0d",
+      "sha256": "9a395dc34a25233e1c2bd19e55d32305ad9681d87a4073435d6cc9f5626d4367"
+    },
+    {
+      "path": "employee/profiles.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "a61579576c023e9f89ee1ef2c8914048da1a2da66cb2fa1db939249b79296436"
+    },
+    {
+      "path": "employee/schema.sql",
+      "state": "modified",
+      "previous_sha256": "f460b430dfd3a41591d13e7a536f7f80a6e10998a683d228287ba81375b0b2a8",
+      "sha256": "2ec5d4e90c3feb574ab32e21f9af80036fed628242aa7d65bd15a7fb271b810a"
+    },
+    {
+      "path": "package-lock.json",
+      "state": "modified",
+      "previous_sha256": "d6386db710601a7757edffc326b8050456ce5c846c3fa2565e6eb9a49a08bbf7",
+      "sha256": "261b06d21537b199777b221179ed578fe3c32462b22d68ef9289150d89a87d97"
+    },
+    {
+      "path": "release_tools/verificar_avance.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "504f7f35becd1b77b971bf9c88405cf27f370b4295355838aa50fb9eb8707bb1"
+    },
+    {
+      "path": "tests/cloud_employee_ui.test.mjs",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "1810977f467a32a75aa4625a8aae1d5710f5c92217431918a70c6df1a725294e"
+    },
+    {
+      "path": "tests/employee/test_cloud_balances.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "47d432cf97ef8c3a828a83229f7064bbf205496219a12bbb89bd79ea4cf78931"
+    },
+    {
+      "path": "tests/employee/test_cloud_incidents.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "3fb802170c0eb301092a5eddc3f6d1a40a265d62713eb32dd8347a7d3590a88a"
+    },
+    {
+      "path": "tests/employee/test_cloud_migration_pg.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "729e9eaadc849db0b08b15cdacff97092f180e24a5ef2c2aa1dc8b182fdd95ff"
+    },
+    {
+      "path": "tests/employee/test_cloud_profiles.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "1c7ac674f99d1533556491a7b075d78efb6ff57cf0674754e61512fb3895370d"
+    },
+    {
+      "path": "tests/test_policy_source.py",
+      "state": "new",
+      "previous_sha256": null,
+      "sha256": "4e75f9e516b4ba4d96a4cafe2105494ed813f2664d5559082673db108e622c9f"
+    }
+  ],
+  "production_modified": false
+}

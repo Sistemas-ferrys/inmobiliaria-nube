@@ -1,0 +1,36 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> patrimonio-panel-tests@3.0.0 test:ui
+> node --test tests/panel_dom.test.mjs tests/employee_ui.test.mjs tests/employee_calendar_ui.test.mjs tests/v3_ui.test.mjs
+
+✔ month navigation, week view, contextual form and legacy forms are hidden (585.648462ms)
+✔ multiple selected dates keep separate idempotency keys; accounting has no clock actions (335.541627ms)
+✔ employee portal loads own data and hides HR actions (325.035062ms)
+✔ manager gets only scoped approvals and HR form stays hidden (101.863691ms)
+✔ clock double click shares the operation key and sends no client timestamp (112.293459ms)
+✔ all panel sections load without uncaught JavaScript errors (563.597081ms)
+✔ asset validation is preserved inside configuration with the actual import endpoint (399.618243ms)
+✔ publication submit retains approval prerequisites and exact destination (296.563833ms)
+✔ campaign form posts to persistent campaign endpoint (266.203653ms)
+✔ non-admin does not see integration administration (213.201099ms)
+✔ older assets load from scoped pagination and disappear after company scope changes (583.344286ms)
+✔ older conversations and preserved mail retry use actual API routes (379.377337ms)
+✔ simplified navigation and nested workflows preserve API permissions (228.075214ms)
+✔ unified inbox renders customer text safely, clears notices, and changes real attention control (370.060544ms)
+✔ six-step campaign validates audience before review and saves a persistent draft (427.384015ms)
+✔ comparison keeps unknown metrics separate from simulated outcomes (239.211348ms)
+✔ publication guide preserves preview and cannot skip permission review (267.614036ms)
+✔ AI settings save provider, company, fallback privacy and cost limits without keys (432.615322ms)
+✔ V3 loads scoped state and renders untrusted messages as text (151.73646ms)
+✔ module activation requires company and explicit confirmation (97.962996ms)
+✔ read-only roles cannot enable modules from UI (52.372687ms)
+✔ credential submission clears the secret and never echoes it (49.253309ms)
+✔ mail account preserves HTML signature as data with dedicated password references (58.68716ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5291.111913

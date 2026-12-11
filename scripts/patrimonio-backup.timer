@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia diaria Patrimonio Plus
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 Europe/Madrid
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

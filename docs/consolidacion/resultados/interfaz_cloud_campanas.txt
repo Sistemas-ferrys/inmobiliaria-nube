@@ -1,0 +1,12 @@
+✔ Odoo schedule preview requires attestation and submits once (222.077634ms)
+✔ cloud administration removes manager assignment and batches one employee (86.557855ms)
+✔ campaign delivery never creates CRM leads (blocked=false) (6.454341ms)
+✔ campaign delivery never creates CRM leads (blocked=true) (1.535605ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 863.38292

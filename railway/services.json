@@ -1,0 +1,21 @@
+{
+  "region": "EU West (Amsterdam)",
+  "dockerfile": "Dockerfile.railway",
+  "start": "python -m deploy.launch",
+  "web_healthcheck": "/health",
+  "restart": "ON_FAILURE",
+  "replicas": 1,
+  "services": {
+    "comercial-db": {"image": "postgres:17-bookworm", "persistent": true, "public_tcp": false},
+    "personal-db": {"image": "postgres:17-bookworm", "persistent": true, "public_tcp": false},
+    "mantenimiento": {"kind": "maintenance", "public_domain": false, "volume": "/backups"},
+    "comercial": {"kind": "admin", "public_domain": "office-restricted", "volume": "/data", "db_role": "patrimonio_admin"},
+    "personal": {"kind": "personal", "public_domain": true, "db_role": "hr_app"},
+    "personal-admin": {"kind": "personal-admin", "public_domain": "office-restricted", "db_role": "hr_app"},
+    "webhooks": {"kind": "ingress", "public_domain": true, "db_role": "patrimonio_ingress"},
+    "procesos": {"kind": "worker", "public_domain": false, "volume": "/private", "db_role": "patrimonio_private"},
+    "correo": {"kind": "mail", "public_domain": false, "db_role": "patrimonio_private"},
+    "odoo-personal": {"kind": "hr-sync", "public_domain": false, "db_role": "hr_app"},
+    "revision-horas": {"kind": "hr-review", "public_domain": false, "db_role": "hr_app"}
+  }
+}
